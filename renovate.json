@@ -2,10 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>Netcracker/renovate-config:org-inherited-config",
-    "github>Netcracker/renovate-config:automerge"
+    "github>Netcracker/renovate-config:base",
+    "github>Netcracker/renovate-config:automerge",
+    "github>Netcracker/renovate-config:maven-groupid"
   ],
   "enabledManagers": [
-    "github-actions"
+    "github-actions",
+    "maven"
   ],
   "github-actions": {
     "managerFilePatterns": [
@@ -13,6 +16,11 @@
     ]
   },
   "platformAutomerge": false,
+  "prConcurrentLimit": 5,
+  "vulnerabilityAlerts": {
+    "description": "Open a pull request for a vulnerable dependency at once, without the release age delay, and leave the merge to a person",
+    "automerge": false
+  },
   "packageRules": [
     {
       "description": "Pin GitHub Actions digests without release age delay and automerge immediately",
@@ -43,6 +51,78 @@
         "Netcracker/qubership-workflow-hub/**"
       ],
       "groupName": "workflow-hub-updates"
+    },
+    {
+      "description": "Look up third-party Maven artifacts in Maven Central only: central.sonatype.com in pom.xml is not a Maven repository",
+      "matchManagers": [
+        "maven"
+      ],
+      "registryUrls": [
+        "https://repo.maven.apache.org/maven2"
+      ]
+    },
+    {
+      "description": "Look up in-house Maven artifacts in Maven Central and GitHub Packages, where some of them are published",
+      "matchManagers": [
+        "maven"
+      ],
+      "matchPackageNames": [
+        "/^com\\.netcracker[.:]/",
+        "/^org\\.qubership[.:]/"
+      ],
+      "registryUrls": [
+        "https://repo.maven.apache.org/maven2",
+        "https://maven.pkg.github.com/netcracker/*"
+      ]
+    },
+    {
+      "description": "Propose patch and minor updates separately, so a minor release that is still waiting does not hold back a patch",
+      "matchManagers": [
+        "maven"
+      ],
+      "separateMinorPatch": true
+    },
+    {
+      "description": "No major Maven updates: they need agreement and testing across the whole family of services",
+      "matchManagers": [
+        "maven"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Merge minor Maven updates once all checks are green, 30 days after the release",
+      "matchManagers": [
+        "maven"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "minimumReleaseAge": "30 days",
+      "automerge": true
+    },
+    {
+      "description": "Merge patch Maven updates once all checks are green, 5 days after the release",
+      "matchManagers": [
+        "maven"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "minimumReleaseAge": "5 days",
+      "automerge": true
+    },
+    {
+      "description": "Stay on the -jre flavor of Guava",
+      "matchManagers": [
+        "maven"
+      ],
+      "matchPackageNames": [
+        "com.google.guava:guava"
+      ],
+      "allowedVersions": "/-jre$/"
     }
   ]
 }

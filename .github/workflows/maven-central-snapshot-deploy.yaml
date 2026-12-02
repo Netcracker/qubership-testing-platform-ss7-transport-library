@@ -40,6 +40,9 @@ jobs:
         uses: netcracker/qubership-workflow-hub/actions/maven-snapshot-deploy@cf536587a99a23b3614aa4db4bdbf13cf36059b6 # v2.8.3
         with:
           java-version: "21"
+          # Renovate branches only build and test: a SNAPSHOT deployed from one would replace
+          # the SNAPSHOT of main that other repositories resolve.
+          maven-command: ${{ startsWith(github.ref_name, 'renovate/') && 'verify' || 'deploy' }}
           additional-mvn-args: ${{ env.additional-mvn-args }}
           target-store: "github"
           maven-username: ${{ github.ACTOR }}
