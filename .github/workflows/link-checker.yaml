@@ -28,20 +28,22 @@ jobs:
       - name: Link Checker
         id: lychee
         uses: lycheeverse/lychee-action@v2
+        # lychee 0.24.2 does not retry a 503, so --accept lists 502, 503, and 504 next to 429.
+        # A 404 still fails the job. The wait doubles after each retry: 10, 20, and 40 seconds.
         with:
           args: >-
             './**/*.md'
             --verbose
             --no-progress
             --user-agent 'Mozilla/5.0 (X11; Linux x86_64) Chrome/134.0.0.0'
-            --retry-wait-time 60
-            --max-retries 8
-            --accept 100..=103,200..=299,429
+            --retry-wait-time 10
+            --max-retries 3
+            --accept 100..=103,200..=299,429,502..=504
             --cookie-jar cookies.json
             --exclude-all-private
             --max-concurrency 4
             --cache
-            --cache-exclude-status '429, 500..502'
+            --cache-exclude-status '429, 500..=504'
             --max-cache-age 1d
           format: markdown
           fail: true
