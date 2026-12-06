@@ -27,7 +27,7 @@ jobs:
 
       - name: Link Checker
         id: lychee
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         # lychee 0.24.2 does not retry a 503, so --accept lists 502, 503, and 504 next to 429.
         # A 404 still fails the job. The wait doubles after each retry: 10, 20, and 40 seconds.
         with:
