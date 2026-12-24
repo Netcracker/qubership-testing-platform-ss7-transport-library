@@ -65,7 +65,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Build and Publish current SNAPSHOT (dry run)"
-        uses: netcracker/qubership-workflow-hub/actions/maven-release@bea3f70f0a42c5e19af0ab3d5ea2d64b9114730c # v3.1.0
+        uses: netcracker/qubership-workflow-hub/actions/maven-release@2ce06b6025299e677e945f75bd627b13e6b82e49 # v3.2.0
         with:
           java-version: "21"
           version-type: ${{ github.event.inputs.version-type }}
@@ -96,7 +96,7 @@ jobs:
           private-key: ${{ secrets.GH_BUMP_VERSION_APP_KEY }}
       - name: "Build and Publish"
         id: build-and-publish
-        uses: netcracker/qubership-workflow-hub/actions/maven-release@bea3f70f0a42c5e19af0ab3d5ea2d64b9114730c # v3.1.0
+        uses: netcracker/qubership-workflow-hub/actions/maven-release@2ce06b6025299e677e945f75bd627b13e6b82e49 # v3.2.0
         with:
           java-version: "21"
           version-type: ${{ github.event.inputs.version-type }}
@@ -147,7 +147,7 @@ jobs:
     steps:
       - name: "Docker Build"
         id: docker_build
-        uses: netcracker/qubership-workflow-hub/actions/docker-action@bea3f70f0a42c5e19af0ab3d5ea2d64b9114730c # v3.1.0
+        uses: netcracker/qubership-workflow-hub/actions/docker-action@2ce06b6025299e677e945f75bd627b13e6b82e49 # v3.2.0
         with:
           ref: v${{ needs.deploy.outputs.release-version }}
           download-artifact: true
@@ -157,7 +157,7 @@ jobs:
   github-release:
     needs: [deploy]
     if: ${{ needs.deploy.result == 'success' }}
-    uses: netcracker/qubership-workflow-hub/.github/workflows/release-drafter.yml@bea3f70f0a42c5e19af0ab3d5ea2d64b9114730c # v3.1.0
+    uses: netcracker/qubership-workflow-hub/.github/workflows/release-drafter.yml@2ce06b6025299e677e945f75bd627b13e6b82e49 # v3.2.0
     with:
       version: ${{ needs.deploy.outputs.release-version }}
       publish: true
