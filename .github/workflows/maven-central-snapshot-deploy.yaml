@@ -37,7 +37,7 @@ jobs:
 
       - name: Maven Docker build
         id: maven_build
-        uses: netcracker/qubership-workflow-hub/actions/maven-snapshot-deploy@2ce06b6025299e677e945f75bd627b13e6b82e49 # v3.2.0
+        uses: netcracker/qubership-workflow-hub/actions/maven-snapshot-deploy@4db2f6be38c74391f8206c813febc187f2b7afeb # v3.3.0
         with:
           java-version: "21"
           additional-mvn-args: ${{ env.additional-mvn-args }}
